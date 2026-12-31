@@ -8,7 +8,7 @@
  * The app's data folder has: settings ("enabled=1", "vibrate=1", "sound=0"), shoot (the window asks for a picture), state (what the
  * window shows: a word and what of), log.
  *
- * It follows Megler's megler-push (GPL-3.0, github.com/Computershik73/megler-bb10): its timers and its way to root.
+ * It follows Megler's megler-push (GPL-3.0, github.com/Computershik73/megler-bb10): its timer and its way to root.
  */
 #include <bps/bps.h>
 #include <bps/navigator.h>
@@ -109,10 +109,11 @@ static bool alone(void)
 }
 
 /*
- * The phone ends programs that nobody has opened for long as its memory runs short, and one without a window is never opened. Timers of the phone's bring this one back. Each is of ten minutes, the
- * least there is (five are refused), so there are two, five minutes apart. A timer that is there already is refused by its name; they go with the package. (Since 10.3: looked up.)
+ * The phone ends programs that nobody has opened for long as its memory runs short, and one without a window is never opened. A timer of the phone's brings this one back. It is of ten minutes, the
+ * least there is (five are refused), and an app may have one alone ("app quota exceeded for recurrent timers - max allowed: 1", the navigator's log). A timer that is there already is refused by its
+ * name; it goes with the package. (Since 10.3: looked up.)
  */
-static void timer_set(const char *name, int later)
+static void timer_set(const char *name)
 {
 #define L(name) __typeof__(navigator_invoke_##name) *name = (__typeof__(navigator_invoke_##name) *)dlsym(RTLD_DEFAULT, "navigator_invoke_" #name)
     L(timer_registration_create); L(timer_registration_set_id); L(timer_registration_set_timer_id); L(timer_registration_set_action); L(timer_registration_set_target);
@@ -124,7 +125,7 @@ static void timer_set(const char *name, int later)
     navigator_invoke_timer_registration_t *reg = NULL;
     navigator_invoke_recurrence_rule_t *rule = NULL;
     navigator_invoke_specific_time_t *from = NULL;
-    const time_t begin = time(NULL) + later * 60;
+    const time_t begin = time(NULL);
     struct tm t;
     if (!timer_registration_create || !timer_registration_set_id || !timer_registration_set_timer_id || !timer_registration_set_action || !timer_registration_set_target || !timer_registration_set_recurrence_rule
         || !timer_registration_send || !timer_registration_destroy || !recurrence_rule_create || !recurrence_rule_set_interval || !recurrence_rule_set_start_date || !recurrence_rule_destroy || !specific_time_create
@@ -277,8 +278,7 @@ int main(void)
     say("TriShot " TRISHOT_VERSION " begins, process %d; %s %s", (int)getpid(), uname(&u) == 0 ? u.version : "?", u.machine);
     state("starting", NULL);
     if (bps_initialize() != BPS_SUCCESS || navigator_request_events(0) != BPS_SUCCESS) say("no events of the phone's (errno %d)", errno);
-    timer_set("trishot.a", 0);
-    timer_set("trishot.b", 5);
+    timer_set("trishot.a");
     for (;;) {
         bps_event_t *ev = NULL;
         int status;

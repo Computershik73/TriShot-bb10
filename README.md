@@ -37,7 +37,7 @@ bash tools/install.sh TriShot-<версия>.bar
 
 На BlackBerry Leap с 10.3.3. На других телефонах не пробовали.
 
-- Работает: тап тремя пальцами на рабочем столе, когда TriShot свёрнут, и на экране блокировки.
+- Работает: тап тремя пальцами на рабочем столе, когда TriShot свёрнут, и на экране блокировки. Закрытую службу таймер поднял сам.
 - Ещё не проверено: запуск службы после перезагрузки, поворот снимков в альбомной ориентации.
 
 ## Что важно знать
@@ -45,7 +45,7 @@ bash tools/install.sh TriShot-<версия>.bar
 - Приложение под пальцами эти касания тоже получает, поэтому тапайте по пустому месту.
 - Координаты касаний только сравниваются в памяти и нигде не записываются.
 - Системные окна с запросом разрешений на снимки не попадают.
-- Если телефону не хватит памяти, система может закрыть службу. Таймеры должны поднять её снова примерно за 5 минут.
+- Если телефону не хватит памяти, система может закрыть службу. Таймер поднимет её снова в течение 10 минут. Если снимок нужен сразу, откройте TriShot.
 
 ## Как это работает
 
@@ -106,7 +106,7 @@ To update, install the newer package the same way; the settings are kept. To rem
 
 On a BlackBerry Leap with 10.3.3 only.
 
-- Works: a tap with three fingers on the home screen while TriShot is minimised, and on the lock screen.
+- Works: a tap with three fingers on the home screen while TriShot is minimised, and on the lock screen. The timer brought a closed service back by itself.
 - Not tried yet: the service starting after a reboot, and the rotation of screenshots taken in landscape.
 
 ### Good to know
@@ -114,7 +114,7 @@ On a BlackBerry Leap with 10.3.3 only.
 - The app under your fingers receives the touches too, so tap an empty place.
 - Touch positions are only compared in memory. They are never written down or sent anywhere, and TriShot does not ask for Internet access.
 - The system's own permission dialogs do not appear in screenshots.
-- If the phone runs out of memory, the system may close the service. Timers should bring it back within about 5 minutes.
+- If the phone runs out of memory, the system may close the service. A timer brings it back within 10 minutes. If you need a screenshot at once, open TriShot.
 
 ### Troubleshooting
 
