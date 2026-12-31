@@ -1,5 +1,5 @@
 # The window's words: a line for each, in this order, in every language. tools/make-strings.py makes the table of them. %1 is put in by the program.
-# on off off_d starting starting_bad noroot noroot_d nosys nosys_d last lastfail ready_d service settings tap vibrate sound try btn in note about dev telegram source licence
+# on off off_d starting starting_bad noroot noroot_d nosys nosys_d copylog last lastfail ready_d service settings tap vibrate sound try btn in note about dev telegram source licence
 [en]
 On
 Off
@@ -10,6 +10,7 @@ No root access
 TriShot needs a phone rooted with AutoRoot (its file use.root).
 Does not work with this system version
 Please write to the developer: the links are below.
+Copy the log
 Last screenshot: %1
 The last screenshot was not saved. Check the free space.
 Tap the screen with three fingers at once, in any app.
@@ -37,6 +38,7 @@ Licence: %1
 TriShot работает на телефоне с AutoRoot (файл use.root).
 Не работает на этой версии системы
 Напишите разработчику: ссылки ниже.
+Скопировать журнал
 Последний снимок: %1
 Последний снимок не сохранился. Проверьте свободное место.
 Коснитесь экрана тремя пальцами сразу — в любом приложении.
@@ -64,6 +66,7 @@ Telegram-канал %1
 TriShot працює на телефоні з AutoRoot (файл use.root).
 Не працює на цій версії системи
 Напишіть розробнику: посилання нижче.
+Скопіювати журнал
 Останній знімок: %1
 Останній знімок не збережено. Перевірте вільне місце.
 Торкніться екрана трьома пальцями одночасно — у будь-якій програмі.
@@ -91,6 +94,7 @@ Kein Root-Zugriff
 TriShot braucht ein mit AutoRoot gerootetes Telefon (Datei use.root).
 Funktioniert mit dieser Systemversion nicht
 Bitte schreiben Sie dem Entwickler: Die Links stehen unten.
+Protokoll kopieren
 Letztes Bildschirmfoto: %1
 Das letzte Bildschirmfoto wurde nicht gespeichert. Prüfen Sie den freien Speicher.
 Tippen Sie mit drei Fingern gleichzeitig auf den Bildschirm – in jeder App.
@@ -118,6 +122,7 @@ Pas d'accès root
 TriShot nécessite un téléphone rooté avec AutoRoot (fichier use.root).
 Ne fonctionne pas avec cette version du système
 Écrivez au développeur : les liens sont ci-dessous.
+Copier le journal
 Dernière capture : %1
 La dernière capture n'a pas été enregistrée. Vérifiez l'espace libre.
 Touchez l'écran avec trois doigts à la fois, dans n'importe quelle application.
@@ -145,6 +150,7 @@ Sin acceso root
 TriShot necesita un teléfono con root de AutoRoot (archivo use.root).
 No funciona con esta versión del sistema
 Escriba al desarrollador: los enlaces están abajo.
+Copiar el registro
 Última captura: %1
 La última captura no se guardó. Compruebe el espacio libre.
 Toque la pantalla con tres dedos a la vez, en cualquier aplicación.
@@ -172,6 +178,7 @@ Sem acesso root
 O TriShot precisa de um telefone com root do AutoRoot (arquivo use.root).
 Não funciona com esta versão do sistema
 Escreva para o desenvolvedor: os links estão abaixo.
+Copiar o registro
 Última captura: %1
 A última captura não foi salva. Verifique o espaço livre.
 Toque na tela com três dedos ao mesmo tempo, em qualquer aplicativo.
@@ -199,6 +206,7 @@ Nessun accesso root
 TriShot richiede un telefono con root di AutoRoot (file use.root).
 Non funziona con questa versione del sistema
 Scrivere allo sviluppatore: i link sono qui sotto.
+Copia il registro
 Ultima schermata: %1
 L'ultima schermata non è stata salvata. Controllare lo spazio libero.
 Toccare lo schermo con tre dita insieme, in qualsiasi app.
@@ -226,6 +234,7 @@ Geen roottoegang
 TriShot heeft een telefoon met AutoRoot nodig (bestand use.root).
 Werkt niet met deze systeemversie
 Schrijf de ontwikkelaar: de links staan hieronder.
+Logboek kopiëren
 Laatste schermafbeelding: %1
 De laatste schermafbeelding is niet opgeslagen. Controleer de vrije ruimte.
 Tik met drie vingers tegelijk op het scherm, in elke app.
@@ -253,6 +262,7 @@ Brak dostępu root
 TriShot wymaga telefonu z rootem AutoRoot (plik use.root).
 Nie działa z tą wersją systemu
 Napisz do twórcy: linki są poniżej.
+Kopiuj dziennik
 Ostatni zrzut: %1
 Ostatni zrzut nie został zapisany. Sprawdź wolne miejsce.
 Dotknij ekranu trzema palcami naraz, w dowolnej aplikacji.
@@ -280,6 +290,7 @@ Chybí přístup root
 TriShot potřebuje telefon s rootem AutoRoot (soubor use.root).
 S touto verzí systému nefunguje
 Napište vývojáři: odkazy jsou níže.
+Kopírovat protokol
 Poslední snímek: %1
 Poslední snímek se neuložil. Zkontrolujte volné místo.
 Klepněte na obrazovku třemi prsty najednou, v kterékoli aplikaci.
@@ -307,6 +318,7 @@ Fără acces root
 TriShot are nevoie de un telefon cu root AutoRoot (fișierul use.root).
 Nu funcționează cu această versiune de sistem
 Scrieți dezvoltatorului: linkurile sunt mai jos.
+Copiază jurnalul
 Ultima captură: %1
 Ultima captură nu a fost salvată. Verificați spațiul liber.
 Atingeți ecranul cu trei degete deodată, în orice aplicație.
@@ -334,6 +346,7 @@ Nincs root-hozzáférés
 A TriShot AutoRoottal rootolt telefont igényel (use.root fájl).
 Ezzel a rendszerverzióval nem működik
 Írjon a fejlesztőnek: a hivatkozások lent vannak.
+Napló másolása
 Utolsó képernyőkép: %1
 Az utolsó képernyőkép nem lett elmentve. Ellenőrizze a szabad helyet.
 Érintse meg a képernyőt egyszerre három ujjal, bármely alkalmazásban.
@@ -361,6 +374,7 @@ Licenc: %1
 Το TriShot χρειάζεται τηλέφωνο με root από το AutoRoot (αρχείο use.root).
 Δεν λειτουργεί με αυτή την έκδοση συστήματος
 Γράψτε στον προγραμματιστή: οι σύνδεσμοι είναι παρακάτω.
+Αντιγραφή αρχείου καταγραφής
 Τελευταίο στιγμιότυπο: %1
 Το τελευταίο στιγμιότυπο δεν αποθηκεύτηκε. Ελέγξτε τον ελεύθερο χώρο.
 Αγγίξτε την οθόνη με τρία δάχτυλα ταυτόχρονα, σε οποιαδήποτε εφαρμογή.
@@ -388,6 +402,7 @@ Root erişimi yok
 TriShot, AutoRoot ile rootlanmış bir telefon gerektirir (use.root dosyası).
 Bu sistem sürümünde çalışmıyor
 Geliştiriciye yazın: bağlantılar aşağıda.
+Günlüğü kopyala
 Son ekran görüntüsü: %1
 Son ekran görüntüsü kaydedilemedi. Boş alanı kontrol edin.
 Herhangi bir uygulamada ekrana aynı anda üç parmakla dokunun.
@@ -415,6 +430,7 @@ Tidak ada akses root
 TriShot memerlukan ponsel yang di-root dengan AutoRoot (file use.root).
 Tidak berfungsi di versi sistem ini
 Hubungi pengembang: tautannya ada di bawah.
+Salin log
 Tangkapan layar terakhir: %1
 Tangkapan layar terakhir tidak tersimpan. Periksa ruang kosong.
 Ketuk layar dengan tiga jari sekaligus, di aplikasi apa pun.
@@ -442,6 +458,7 @@ Tiada akses root
 TriShot memerlukan telefon yang di-root dengan AutoRoot (fail use.root).
 Tidak berfungsi pada versi sistem ini
 Hubungi pembangun: pautan ada di bawah.
+Salin log
 Tangkapan skrin terakhir: %1
 Tangkapan skrin terakhir tidak disimpan. Periksa ruang kosong.
 Ketik skrin dengan tiga jari serentak, dalam mana-mana aplikasi.
@@ -469,6 +486,7 @@ Không có quyền root
 TriShot cần điện thoại đã root bằng AutoRoot (tệp use.root).
 Không hoạt động trên phiên bản hệ thống này
 Hãy viết cho nhà phát triển: các liên kết ở bên dưới.
+Sao chép nhật ký
 Ảnh chụp gần nhất: %1
 Ảnh chụp gần nhất chưa được lưu. Hãy kiểm tra dung lượng trống.
 Chạm màn hình bằng ba ngón tay cùng lúc, trong bất kỳ ứng dụng nào.
@@ -496,6 +514,7 @@ Giấy phép: %1
 TriShot ต้องใช้กับโทรศัพท์ที่รูทด้วย AutoRoot (ไฟล์ use.root)
 ใช้กับระบบเวอร์ชันนี้ไม่ได้
 โปรดติดต่อผู้พัฒนา ลิงก์อยู่ด้านล่าง
+คัดลอกบันทึก
 ภาพหน้าจอล่าสุด: %1
 ภาพหน้าจอล่าสุดไม่ได้บันทึก โปรดตรวจสอบพื้นที่ว่าง
 แตะหน้าจอด้วยสามนิ้วพร้อมกันในแอปใดก็ได้
@@ -523,6 +542,7 @@ TriShot ต้องใช้กับโทรศัพท์ที่รูท
 TriShot के लिए AutoRoot से रूट किया हुआ फ़ोन चाहिए (फ़ाइल use.root)।
 सिस्टम के इस संस्करण पर काम नहीं करता
 कृपया डेवलपर को लिखें: लिंक नीचे हैं।
+लॉग कॉपी करें
 पिछला स्क्रीनशॉट: %1
 पिछला स्क्रीनशॉट सहेजा नहीं गया। खाली जगह जाँचें।
 किसी भी ऐप में स्क्रीन पर एक साथ तीन उंगलियों से टैप करें।
@@ -550,6 +570,7 @@ GitHub पर सोर्स कोड
 يحتاج TriShot إلى هاتف بصلاحيات الجذر من AutoRoot (الملف use.root).
 لا يعمل مع إصدار النظام هذا
 يرجى مراسلة المطوّر: الروابط في الأسفل.
+نسخ السجل
 آخر لقطة شاشة: %1
 لم تُحفظ آخر لقطة شاشة. تحقق من المساحة الفارغة.
 انقر على الشاشة بثلاثة أصابع معًا في أي تطبيق.
@@ -577,6 +598,7 @@ GitHub पर सोर्स कोड
 TriShot به گوشی روت‌شده با AutoRoot نیاز دارد (فایل use.root).
 با این نسخهٔ سیستم کار نمی‌کند
 لطفاً به سازنده پیام دهید: پیوندها در پایین هستند.
+کپی گزارش
 آخرین عکس صفحه: %1
 آخرین عکس صفحه ذخیره نشد. فضای خالی را بررسی کنید.
 در هر برنامه‌ای با سه انگشت هم‌زمان به صفحه ضربه بزنید.
@@ -604,6 +626,7 @@ TriShot به گوشی روت‌شده با AutoRoot نیاز دارد (فایل 
 TriShot 需要用 AutoRoot 获取 root 权限的手机（use.root 文件）。
 不支持此系统版本
 请联系开发者，链接在下方。
+复制日志
 最近一次截屏：%1
 最近一次截屏未能保存。请检查剩余空间。
 在任何应用中用三根手指同时点按屏幕。
@@ -631,6 +654,7 @@ GitHub 上的源代码
 TriShot 需要用 AutoRoot 取得 root 權限的手機（use.root 檔案）。
 不支援此系統版本
 請聯絡開發者，連結在下方。
+複製記錄
 上次的螢幕截圖：%1
 上次的螢幕截圖未能儲存。請檢查可用空間。
 在任何應用程式中用三根手指同時點按螢幕。
@@ -658,6 +682,7 @@ root権限がありません
 TriShotにはAutoRootでroot化した端末が必要です（use.rootファイル）。
 このシステムのバージョンでは動作しません
 開発者にご連絡ください。リンクは下にあります。
+ログをコピー
 最後のスクリーンショット：%1
 最後のスクリーンショットを保存できませんでした。空き容量を確認してください。
 どのアプリでも、3本の指で同時に画面をタップしてください。
@@ -685,6 +710,7 @@ GitHubのソースコード
 TriShot은 AutoRoot로 루팅한 휴대폰이 필요합니다(use.root 파일).
 이 시스템 버전에서는 작동하지 않습니다
 개발자에게 문의하세요. 링크는 아래에 있습니다.
+로그 복사
 마지막 스크린샷: %1
 마지막 스크린샷을 저장하지 못했습니다. 남은 공간을 확인하세요.
 어떤 앱에서든 세 손가락으로 동시에 화면을 탭하세요.

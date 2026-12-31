@@ -15,6 +15,7 @@ class TriShot : public QObject
     Q_PROPERTY(bool ready READ ready NOTIFY stateChanged)
     Q_PROPERTY(QString title READ title NOTIFY stateChanged)
     Q_PROPERTY(QString details READ details NOTIFY stateChanged)
+    Q_PROPERTY(bool trouble READ trouble NOTIFY stateChanged)
     Q_PROPERTY(int countdown READ countdown NOTIFY stateChanged)
     Q_PROPERTY(QString version READ version CONSTANT)
 
@@ -26,6 +27,7 @@ public:
     bool ready() const { return m_ready; }
     QString title() const { return m_title; }
     QString details() const { return m_details; }
+    bool trouble() const { return m_trouble; }
     int countdown() const { return m_countdown; }
     /* The window's words in the phone's language, or in English: ui/strings.txt. */
     Q_INVOKABLE QString t(const QString &key) const;
@@ -34,6 +36,7 @@ public:
     void setSound(bool on);
     QString version() const { return QString::fromLatin1(TRISHOT_VERSION); }
     Q_INVOKABLE void shootSoon();
+    Q_INVOKABLE void copyLog();
     Q_INVOKABLE void openLink(const QString &url);
 
 Q_SIGNALS:
@@ -43,6 +46,7 @@ Q_SIGNALS:
 private Q_SLOTS:
     void look();
     void count();
+    void leave();
 
 private:
     static int languageOfPhone();
@@ -54,8 +58,8 @@ private:
 
     bb::system::InvokeManager *m_invoke;
     QTimer m_look, m_count;
-    bool m_enabled, m_vibrate, m_sound, m_ready;
-    int m_countdown, m_absent, m_language;
+    bool m_enabled, m_vibrate, m_sound, m_ready, m_trouble;
+    int m_countdown, m_absent, m_waited, m_language;
     QString m_title, m_details;
 };
 #endif

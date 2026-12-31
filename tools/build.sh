@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 VERSION=${1:-$(cat VERSION)}
 O=build/obj; mkdir -p $O build/lib
 I="$QNX_TARGET/usr/include"; L="$QNX_TARGET/armle-v7/usr/lib"
-$QCC -Wc,-std=gnu99 -D_QNX_SOURCE -O2 -Wall -Wextra -o $O/trishot src/trishot.c -lscreen -lbps -Wl,-Bstatic -lpng16 -Wl,-Bdynamic -lz -lm &
+python tools/make-root.py "$I/screen/screen.h" $O/root.py > /dev/null
+$QCC -Wc,-std=gnu99 -D_QNX_SOURCE -DTRISHOT_VERSION="\"$VERSION\"" -O2 -Wall -Wextra -o $O/trishot src/trishot.c -lbps &
 A=$!
 python tools/make-strings.py $O/strings.inc
 "$QNX_HOST/usr/bin/moc.exe" ui/TriShot.hpp -o $O/moc_TriShot.cpp
@@ -19,4 +20,4 @@ for f in trishot trishot-ui; do "$STRIP" -o $O/$f.stripped $O/$f; done
 [ -f ui/icon.png ] || python tools/make-icon.py ui/icon.png
 # Cascades knows its assets by this list, as the NDK's packager writes it.
 printf '1\n2\nRow.qml\nmain.qml\n' > $O/assets.index
-python tools/make-bar.py "$VERSION" "build/TriShot-$VERSION.bar" trishot=$O/trishot.stripped trishot-ui=$O/trishot-ui.stripped icon.png=ui/icon.png assets/main.qml=ui/assets/main.qml assets/Row.qml=ui/assets/Row.qml assets/.assets.index=$O/assets.index
+python tools/make-bar.py "$VERSION" "build/TriShot-$VERSION.bar" trishot=$O/trishot.stripped trishot-ui=$O/trishot-ui.stripped root.py=$O/root.py icon.png=ui/icon.png assets/main.qml=ui/assets/main.qml assets/Row.qml=ui/assets/Row.qml assets/.assets.index=$O/assets.index

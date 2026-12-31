@@ -1,11 +1,13 @@
 #include "TriShot.hpp"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
 #include <QStringList>
 #include <QUrl>
+#include <bb/system/Clipboard>
 #include <bb/system/InvokeRequest>
 #include <bb/system/InvokeTargetReply>
 #include <fcntl.h>
@@ -42,12 +44,13 @@ QString TriShot::t(const QString &key) const
 }
 
 TriShot::TriShot(QObject *parent)
-    : QObject(parent), m_invoke(new bb::system::InvokeManager(this)), m_enabled(true), m_vibrate(true), m_sound(false), m_ready(false),
-      m_countdown(0), m_absent(0), m_language(languageOfPhone())
+    : QObject(parent), m_invoke(new bb::system::InvokeManager(this)), m_enabled(true), m_vibrate(true), m_sound(false), m_ready(false), m_trouble(false),
+      m_countdown(0), m_absent(0), m_waited(0), m_language(languageOfPhone())
 {
     load();
     connect(&m_look, SIGNAL(timeout()), this, SLOT(look()));
     connect(&m_count, SIGNAL(timeout()), this, SLOT(count()));
+    connect(QCoreApplication::instance(), SIGNAL(aboutToQuit()), this, SLOT(leave()));
     m_look.start(1000);
     if (m_enabled) startService();
     look();
@@ -100,6 +103,18 @@ void TriShot::startService()
     if (reply) connect(reply, SIGNAL(finished()), reply, SLOT(deleteLater()));
 }
 
+/* The log's end, for a letter to the developer: it has the phone's kind, the system's date and what went wrong; no places of fingers. */
+void TriShot::copyLog()
+{
+    QFile f(data("log")), s(data("state"));
+    QByteArray all;
+    if (f.open(QIODevice::ReadOnly)) all = f.readAll().right(6000);
+    if (s.open(QIODevice::ReadOnly)) all += "state: " + s.readAll().replace('\n', ' ');
+    bb::system::Clipboard board;
+    board.clear();
+    board.insert("text/plain", "TriShot " + version().toLatin1() + "\n" + all);
+}
+
 void TriShot::openLink(const QString &url)
 {
     bb::system::InvokeRequest r;
@@ -133,30 +148,35 @@ void TriShot::look()
         what = lines.value(1);
     }
     const bool runs = serviceRuns();
-    bool ready = false;
+    bool ready = false, trouble = false;
     if (!m_enabled) {
         title = t("off");
         details = t("off_d");
     } else if (!runs) {
         if (++m_absent % 5 == 0) startService();
         title = t("starting");
-        if (m_absent > 10) details = t("starting_bad");
+        if (m_absent > 10) { details = t("starting_bad"); trouble = true; }
     } else if (word == "noroot") {
         title = t("noroot");
         details = t("noroot_d");
-    } else if (word == "nopicture" || word == "notouches") {
+        trouble = true;
+    } else if (word == "nostart") {
         title = t("nosys");
-        details = t("nosys_d");
+        details = what + "\n" + t("nosys_d");
+        trouble = true;
     } else if (word == "ready" || word == "shot" || word == "failed") {
         ready = true;
         title = t("on");
         details = word == "shot" ? t("last").arg(QFileInfo(what).fileName()) : t(word == "failed" ? "lastfail" : "ready_d");
     } else {
         title = t("starting");
+        if (m_waited > 40) { details = t("nosys_d"); trouble = true; }      /* whatever it is, not in silence */
     }
+    m_waited = ready || !m_enabled ? 0 : m_waited + 1;
     if (runs) m_absent = 0;
-    if (ready == m_ready && title == m_title && details == m_details) return;
+    if (ready == m_ready && trouble == m_trouble && title == m_title && details == m_details) return;
     m_ready = ready;
+    m_trouble = trouble;
     m_title = title;
     m_details = details;
     emit stateChanged();
@@ -169,6 +189,9 @@ void TriShot::shootSoon()
     m_count.start(1000);
     emit stateChanged();
 }
+
+/* Out at once: Cascades, taken apart, was seen to wait for its own threads for ever; the dead window stayed, and the phone's installer refused a newer version for it. Everything is on the disk already. */
+void TriShot::leave() { ::_exit(0); }
 
 void TriShot::count()
 {

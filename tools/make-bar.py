@@ -27,7 +27,7 @@ m = ('Archive-Manifest-Version: 1.5\nArchive-Created-By: TriShot %s\n\nPackage-T
      'Application-Requires-System: BlackBerry 10/10.3.0.0\nApplication-Development-Mode: true\n\n'
      % (version, AUTHOR, test_id(AUTHOR), ID, package, version, test_id(version), NAME, package, ABOUT, version, test_id(version)))
 m += entry('e1', 'LD_LIBRARY_PATH=/usr/lib/qt4/lib app/native/trishot-ui', 'run_native')
-m += entry('e2', 'app/native/trishot --headless', 'run_native,_sys_run_headless,_sys_headless_nostop')
+m += entry('e2', 'app/native/trishot', 'run_native,_sys_run_headless,_sys_headless_nostop')
 m += ('Invoke-Target-Key: %s.headless\nInvoke-Target-Entry-Point-Ref: e2\nInvoke-Target-Type: application.headless\n'
       'Invoke-Target-Filter: actions=bb.action.system.STARTED;types=application/vnd.blackberry.system.event.STARTED;uris=data://local;\n'
       'Invoke-Target-Filter: actions=bb.action.system.TIMER_FIRED;types=application/vnd.blackberry.system.event.TIMER_FIRED;uris=data://local;\n'

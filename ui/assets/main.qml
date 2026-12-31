@@ -9,6 +9,12 @@ Page {
                 topPadding: ui.du(2); bottomPadding: ui.du(2); leftPadding: ui.du(2); rightPadding: ui.du(2)
                 Label { text: shot.title; multiline: true; textStyle.base: SystemDefaults.TextStyles.BigText; textStyle.color: shot.ready ? ui.palette.primary : ui.palette.textOnPlain }
                 Label { text: shot.details; multiline: true; visible: shot.details != ""; topMargin: 0 }
+                Button {
+                    property bool copied: false
+                    visible: shot.trouble
+                    text: (copied ? "✓ " : "") + shot.t("copylog")
+                    onClicked: { shot.copyLog(); copied = true; }
+                }
             }
             Header { title: shot.t("settings") }
             Container {

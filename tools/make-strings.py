@@ -1,6 +1,6 @@
 """ui/strings.txt as a table for ui/TriShot.cpp: tools/make-strings.py <out.inc>. Refuses a language that lacks a line or has its %1 elsewhere than the English."""
 import sys
-KEYS = 'on off off_d starting starting_bad noroot noroot_d nosys nosys_d last lastfail ready_d service settings tap vibrate sound try btn in note about dev telegram source licence'.split()
+KEYS = 'on off off_d starting starting_bad noroot noroot_d nosys nosys_d copylog last lastfail ready_d service settings tap vibrate sound try btn in note about dev telegram source licence'.split()
 langs, now = {}, None
 for line in open('ui/strings.txt', encoding='utf-8').read().splitlines():
     if line.startswith('#') or not line.strip(): continue

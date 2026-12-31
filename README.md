@@ -16,7 +16,7 @@
 
 ## Установка
 
-**Root обязателен**, и для установки, и для работы. Нужен телефон с BlackBerry 10.3 и [AutoRoot](https://bb10.root.sx) с файлом `use.root`:
+**Root обязателен**, и для установки, и для работы. Нужен телефон с BlackBerry 10.3 и [AutoRoot](https://bb10.root.sx) с файлом `use.root` (`use.berrycore` не нужен):
 
 - пакет не подписан, а серверы подписи BlackBerry закрыты, поэтому без root телефон его не поставит;
 - касания в чужих приложениях и весь экран система даёт читать только root.
@@ -51,17 +51,19 @@ bash tools/install.sh TriShot-<версия>.bar
 
 Обычному приложению BlackBerry 10 касания в чужих окнах не отдаёт. Но у оконной системы Screen есть история последних 512 касаний, `/dev/screen/input`, и root может её читать. Наблюдатель просматривает её до 25 раз в секунду (реже, если экрана не касаются или он погашен), узнаёт тап и снимает экран через `screen_read_display`.
 
+Защита PathTrust не даёт root запускать сторонние программы, поэтому наблюдатель — сценарий для Python 3.2, который есть в самой системе.
+
 | | |
 |---|---|
-| `src/gesture.h` | распознавание тапа и разбор истории касаний |
-| `src/trishot.c` | фоновая часть (`--headless`) и наблюдатель с правами root (`--watch`) |
+| `src/root.py` | наблюдатель с правами root: история касаний, распознавание тапа, снимок |
+| `src/trishot.c` | фоновая часть: запускает наблюдателя, вибрация, звук, журнал |
 | `ui/` | окно настроек (Cascades) |
 | `probe/` | пробники, которыми искали способ услышать касания |
-| `tests/gesture-test.c` | проверка распознавания на компьютере |
+| `tests/test_root.py` | проверка наблюдателя на компьютере |
 | `tools/` | сборка, упаковка и установка |
 
 Сборка: `bash tools/build.sh`. Нужны NDK BlackBerry 10.3.1 (`BBNDK_ROOT`) и Python с Pillow.
-Тесты: `gcc -o gesture-test tests/gesture-test.c && ./gesture-test`.
+Тесты: `python tests/test_root.py`.
 
 ## English
 
@@ -79,7 +81,7 @@ A swipe with three fingers, a long touch, four fingers and fast typing do not ta
 
 ### Is root required?
 
-**Yes, both to install TriShot and to run it.** You need BlackBerry 10.3 and [AutoRoot](https://bb10.root.sx) with its `use.root` file:
+**Yes, both to install TriShot and to run it.** You need BlackBerry 10.3 and [AutoRoot](https://bb10.root.sx) with its `use.root` file (`use.berrycore` is not needed):
 
 - the package is unsigned and BlackBerry's signing servers are gone, so a phone without root will not install it;
 - only root may read touches made in other apps and the contents of the whole screen.
@@ -118,35 +120,37 @@ On a BlackBerry Leap with 10.3.3 only.
 
 | The window says | What to do |
 |---|---|
-| Starting… | Wait a few seconds. If it stays, check that TriShot is allowed to run in the background. |
+| Starting… | Wait a few seconds. In version 0.1.0.5 it stays so on phones without `use.berrycore`: install a newer version. If a newer one stays so, check that TriShot is allowed to run in the background. |
 | No root access | Check that AutoRoot is installed and `/var/rootdata/use.root` exists. |
-| Does not work with this system | Open an [issue](https://github.com/Computershik73/TriShot-bb10/issues) with your phone's model and system version. |
+| Does not work with this system version | The reason is shown below it. Tap "Copy the log" and paste it into an [issue](https://github.com/Computershik73/TriShot-bb10/issues) with your phone's model and system version. |
 
 ### How it works
 
 BlackBerry 10 does not give an ordinary app the touches made in other apps' windows. Its windowing system, Screen, does keep a history of the last 512 touches in `/dev/screen/input`, which root may read. A watcher running as root looks at it up to 25 times a second (less often when nobody touches the screen or it is off), recognises the tap and reads the display with `screen_read_display`. Reading the history takes nothing away from other apps.
 
+The PathTrust guard does not let root run programs that are not the system's own, so the watcher is a script for the Python 3.2 that BlackBerry 10 itself has.
+
 | | |
 |---|---|
-| `src/gesture.h` | recognising the tap and reading the history of touches |
-| `src/trishot.c` | the background part (`--headless`) and the watcher that runs as root (`--watch`) |
+| `src/root.py` | the watcher that runs as root: the history of touches, recognising the tap, the picture |
+| `src/trishot.c` | the background part: starts the watcher, vibration, sound, log |
 | `ui/` | the settings window (Cascades) |
 | `probe/` | small programs used to find a way to hear the touches |
-| `tests/gesture-test.c` | tests of the recognition, run on a computer |
+| `tests/test_root.py` | tests of the watcher, run on a computer |
 | `tools/` | building, packaging and installing |
 
 ### Building
 
 `bash tools/build.sh` in Git Bash on Windows makes `build/TriShot-<version>.bar`. It needs BlackBerry's NDK 10.3.1 (`BBNDK_ROOT` says where it is) and Python with Pillow.
 
-Tests: `gcc -o gesture-test tests/gesture-test.c && ./gesture-test`.
+Tests: `python tests/test_root.py`.
 
 ### Author and licence
 
-Computershik: [Telegram channel @cmplog](https://t.me/cmplog). Licence: GPL-3.0. The background part and the packager follow `megler-push` from [Megler](https://github.com/Computershik73/megler-bb10). libpng from BlackBerry's NDK is built in.
+Computershik: [Telegram channel @cmplog](https://t.me/cmplog). Licence: GPL-3.0. The background part and the packager follow `megler-push` from [Megler](https://github.com/Computershik73/megler-bb10).
 
 ## Автор и лицензия
 
 Computershik: [Telegram-канал @cmplog](https://t.me/cmplog). Лицензия GPL-3.0.
 
-Фоновая часть и упаковщик сделаны по образцу `megler-push` из [Megler](https://github.com/Computershik73/megler-bb10). В программу вшита [libpng](http://www.libpng.org/pub/png/libpng.html) из NDK BlackBerry.
+Фоновая часть и упаковщик сделаны по образцу `megler-push` из [Megler](https://github.com/Computershik73/megler-bb10).
